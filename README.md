@@ -18,8 +18,8 @@ cargo run --release --locked -- "/path/to/match.replay"
 To try it without a game replay:
 
 ```sh
-cargo run --locked --example synthetic_replay -- ./demo-sintetica.replay
-cargo run --locked -- ./demo-sintetica.replay
+cargo run --locked --example synthetic_replay -- ./synthetic-demo.replay
+cargo run --locked -- ./synthetic-demo.replay
 ```
 
 The example includes an opening by the recorder, an opening by another
