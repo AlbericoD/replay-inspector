@@ -2,8 +2,8 @@ mod fixtures;
 
 use std::{io::Cursor, process::Command};
 
-use chest_replay_reader::{Position, ReplayError, UnknownReason, analyze_replay};
 use fixtures::{Options, sample};
+use replay_inspector::{Position, ReplayError, UnknownReason, analyze_replay};
 
 #[test]
 fn reports_local_and_unknown_without_including_other_player_or_closed_chest() {
@@ -82,7 +82,7 @@ fn cli_produces_json_on_stdout() {
     std::fs::create_dir(&directory).unwrap();
     let path = directory.join("synthetic.replay");
     std::fs::write(&path, sample(Options::default())).unwrap();
-    let result = Command::new(env!("CARGO_BIN_EXE_chest-replay-reader"))
+    let result = Command::new(env!("CARGO_BIN_EXE_replay-inspector"))
         .arg(&path)
         .output();
     std::fs::remove_file(path).unwrap();

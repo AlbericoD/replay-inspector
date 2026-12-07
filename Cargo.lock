@@ -23,17 +23,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "chest-replay-reader"
-version = "0.1.0"
-dependencies = [
- "aes",
- "ecb",
- "lztans",
- "serde",
- "serde_json",
-]
-
-[[package]]
 name = "cipher"
 version = "0.5.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -135,6 +124,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
 dependencies = [
  "proc-macro2",
+]
+
+[[package]]
+name = "replay-inspector"
+version = "0.1.0"
+dependencies = [
+ "aes",
+ "ecb",
+ "lztans",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

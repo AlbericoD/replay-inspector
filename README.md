@@ -1,8 +1,9 @@
-# Chest Replay Reader
+# Replay Inspector
 
-A Rust library and CLI that reads completed local Fortnite 43.10 replays. It
-exports chest openings attributed to the recorder and openings whose author
-could not be resolved. It runs independently of Fortnite and FortMapp.
+A Rust library and CLI for analyzing local replay files. The current analyzer
+reads completed Fortnite 43.10 replays and exports chest openings attributed to
+the recorder, along with openings whose author could not be resolved. It runs
+independently of Fortnite and FortMapp.
 
 ## Run
 
@@ -64,7 +65,7 @@ searcher. Expected output:
   nonzero exit status. The parser does not emit raw replay data, player names
   or player IDs.
 
-Call `chest_replay_reader::analyze_replay(input)` with a `Read + Seek`
+Call `replay_inspector::analyze_replay(input)` with a `Read + Seek`
 source to obtain the same typed report from Rust.
 
 ## License
