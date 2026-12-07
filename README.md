@@ -1,13 +1,13 @@
 # Replay Inspector
 
-A Rust library and CLI for analyzing local replay files. The current analyzer
-reads completed Fortnite 43.10 replays and exports chest openings attributed to
-the recorder, along with openings whose author could not be resolved. It runs
+A Rust library and CLI for analyzing local replay files. It summarizes Heroes of the Storm matches. For
+completed Fortnite 43.10 replays, it exports chest openings attributed to the
+recorder, along with openings whose author could not be resolved. It runs
 independently of Fortnite and FortMapp.
 
 ## Run
 
-Requires Rust 1.89.0 or newer and a working Rust linker. Build and test on
+Requires Rust 1.89.0 or newer, a working linker and a C compiler for libbzip2. Build and test on
 Ubuntu 24.04 x86-64 with:
 
 ```sh
@@ -47,7 +47,29 @@ searcher. Expected output:
 }
 ```
 
-## Reading the result
+## Heroes of the Storm
+
+Run `replay-inspector match.StormReplay` (case-insensitive extension), or call
+`analyze_game(Game::HeroesOfTheStorm, reader)` with a local seekable reader.
+The offline reader opens the MPQ header and the optional `replay.details`
+member. The header signature must identify Heroes of the Storm and its base
+build must have an exact embedded protocol. Archives are limited to 128 MiB.
+
+The summary contains the map title, client `build`, protocol `baseBuild`,
+and `durationSeconds` of game time (16 game loops per second). Each
+non-observer entry reports its hero, recorded team ID and `won` result.
+Unavailable scalar fields and undecided results are JSON null. Missing match
+details give a null map and an empty hero list. Names, account IDs, chat and
+raw sections are excluded. Try the entirely synthetic match with:
+
+```sh
+cargo run --locked -- tests/fixtures/summary.StormReplay
+```
+
+Other filenames retain the Fortnite CLI behavior. Library callers can keep
+using `analyze_replay(reader)` for the original typed Fortnite report.
+
+## Reading the Fortnite result
 
 - `timeMs` comes from the replay frame. `position` is the chest position in
   Unreal centimeters when its transform is available. For a local opening
