@@ -8,20 +8,20 @@ use std::{
 fn main() -> ExitCode {
     let mut args = env::args_os().skip(1);
     let Some(path) = args.next() else {
-        eprintln!("Usage: fortnite-replay-chests <file.replay>");
+        eprintln!("Usage: chest-replay-reader <file.replay>");
         return ExitCode::from(2);
     };
     if path == "--help" || path == "-h" {
-        println!("Usage: fortnite-replay-chests <file.replay>");
+        println!("Usage: chest-replay-reader <file.replay>");
         return ExitCode::SUCCESS;
     }
     if args.next().is_some() {
-        eprintln!("Usage: fortnite-replay-chests <file.replay>");
+        eprintln!("Usage: chest-replay-reader <file.replay>");
         return ExitCode::from(2);
     }
     let result = File::open(path)
-        .map_err(fortnite_replay_chests::ReplayError::from)
-        .and_then(fortnite_replay_chests::analyze_replay);
+        .map_err(chest_replay_reader::ReplayError::from)
+        .and_then(chest_replay_reader::analyze_replay);
     match result {
         Ok(report) => {
             let mut output = io::stdout().lock();

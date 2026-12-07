@@ -23,6 +23,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "chest-replay-reader"
+version = "0.1.0"
+dependencies = [
+ "aes",
+ "ecb",
+ "lztans",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "cipher"
 version = "0.5.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -63,17 +74,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "26f2a8b3e564eba0877223dc343703ad0385794e882e6d13f3a4dd5c6b1f41ac"
 dependencies = [
  "cipher",
-]
-
-[[package]]
-name = "fortnite-replay-chests"
-version = "0.1.0"
-dependencies = [
- "aes",
- "ecb",
- "lztans",
- "serde",
- "serde_json",
 ]
 
 [[package]]
