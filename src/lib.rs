@@ -72,3 +72,27 @@ pub fn analyze_replay(input: impl Read + Seek) -> std::result::Result<ChestRepor
 }
 
 type Result<T> = std::result::Result<T, ReplayError>;
+
+mod storm;
+pub use storm::{HeroResult, StormSummary};
+
+/// Selects the reader independently of the input filename.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Game {
+    Fortnite,
+    HeroesOfTheStorm,
+}
+
+#[derive(Debug, serde::Serialize)]
+#[serde(untagged)]
+pub enum ReplayReport {
+    Fortnite(ChestReport),
+    HeroesOfTheStorm(StormSummary),
+}
+
+pub fn analyze_game(game: Game, input: impl Read + Seek) -> Result<ReplayReport> {
+    match game {
+        Game::Fortnite => analyze_replay(input).map(ReplayReport::Fortnite),
+        Game::HeroesOfTheStorm => storm::analyze(input).map(ReplayReport::HeroesOfTheStorm),
+    }
+}
