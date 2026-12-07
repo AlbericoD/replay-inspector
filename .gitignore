@@ -1,0 +1,7 @@
+/target/
+*.replay
+*.dump
+*.log
+.env
+.env.*
+/local/
