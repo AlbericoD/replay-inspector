@@ -5,6 +5,8 @@ completed Fortnite 43.10 replays, it exports chest openings attributed to the
 recorder, along with openings whose author could not be resolved. It runs
 independently of Fortnite and FortMapp.
 
+The [desktop app](desktop/README.md) opens either format in a local file picker.
+
 ## Run
 
 Requires Rust 1.89.0 or newer, a working linker and a C compiler for libbzip2. Build and test on

@@ -1,0 +1,15 @@
+[package]
+name = "replay-inspector-desktop"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT"
+publish = false
+
+[dependencies]
+gpui = { version = "=0.2.2", default-features = false, features = ["x11", "windows-manifest"] }
+replay-inspector = { path = ".." }
+
+[profile.dev]
+debug = 0
+incremental = false
